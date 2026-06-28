@@ -1,0 +1,1112 @@
+/* ============================================
+   2026美加墨世界杯预测系统 v5.6
+   iOS Glassmorphism 玻璃质感设计系统
+   ============================================ */
+
+:root {
+  /* 主色系 - iOS风格 */
+  --primary: #5b6cf7;
+  --primary-light: #818cf8;
+  --primary-dark: #3730a3;
+  --accent: #f43f5e;
+  --accent-light: #fb7185;
+  --gold: #f59e0b;
+  --gold-light: #fbbf24;
+  --green: #10b981;
+  --green-light: #34d399;
+
+  /* 玻璃质感变量 */
+  --glass-bg: rgba(255, 255, 255, 0.22);
+  --glass-bg-hover: rgba(255, 255, 255, 0.35);
+  --glass-border: rgba(255, 255, 255, 0.35);
+  --glass-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+  --glass-shadow-lg: 0 16px 48px rgba(31, 38, 135, 0.2);
+
+  /* 文字 - 高对比度优化 */
+  --text: #f1f5f9;
+  --text-light: #94a3b8;
+  --text-glass: rgba(255, 255, 255, 0.94);
+  --text-secondary: rgba(255, 255, 255, 0.78);
+  --text-muted: rgba(255, 255, 255, 0.55);
+
+  /* 边框 */
+  --border: rgba(255, 255, 255, 0.2);
+  --border-solid: rgba(200, 210, 230, 0.3);
+
+  /* 圆角 */
+  --radius: 20px;
+  --radius-sm: 14px;
+  --radius-xs: 10px;
+
+  /* 过渡 */
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --spring: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Noto Sans SC", "PingFang SC", sans-serif;
+  background: linear-gradient(135deg, #0f0c29 0%, #1a1a3e 25%, #24243e 50%, #1e3a5f 75%, #0f0c29 100%);
+  background-attachment: fixed;
+  color: #fff;
+  min-height: 100vh;
+  position: relative;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.35);
+  font-weight: 400;
+}
+
+/* 背景装饰光斑 */
+body::before {
+  content: '';
+  position: fixed;
+  top: -20%;
+  right: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(91,108,247,0.15) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+body::after {
+  content: '';
+  position: fixed;
+  bottom: -20%;
+  left: -10%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(244,63,94,0.08) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ========== 顶部导航 - 磨砂玻璃 ========== */
+.header {
+  background: rgba(15, 12, 41, 0.75);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  color: white;
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.05), 0 8px 32px rgba(0,0,0,0.3);
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 14px 28px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.header-logo {
+  width: 46px;
+  height: 46px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  box-shadow: 0 4px 16px rgba(245,158,11,0.35);
+}
+
+.header-title h1 {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  background: linear-gradient(90deg, #fff 0%, var(--gold-light) 50%, #fff 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmerGold 4s ease infinite;
+}
+@keyframes shimmerGold {
+  0% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+  100% { background-position: 0% center; }
+}
+
+.header-title .sub {
+  font-size: 11.5px;
+  opacity: 0.85;
+  -webkit-text-fill-color: rgba(255,255,255,0.8);
+  letter-spacing: 0.5px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header-date {
+  font-size: 13px;
+  opacity: 0.95;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.15);
+  backdrop-filter: blur(8px);
+  color: rgba(255,255,255,0.95);
+}
+
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+  animation: pulse 2s infinite;
+  box-shadow: 0 0 8px currentColor;
+}
+.status-dot.online { background: var(--green); color: var(--green); }
+.status-dot.offline { background: var(--accent); color: var(--accent); animation: none; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.9); }
+}
+
+/* ========== 导航标签 - iOS胶囊风格 ========== */
+.nav-tabs {
+  display: flex;
+  gap: 6px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 10px 28px 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-tabs::-webkit-scrollbar { display: none; }
+
+.nav-tab {
+  padding: 9px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.88);
+  cursor: pointer;
+  border: 1px solid transparent;
+  background: rgba(255,255,255,0.08);
+  border-radius: 12px;
+  white-space: nowrap;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  backdrop-filter: blur(4px);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+.nav-tab:hover {
+  color: #fff;
+  border-color: rgba(255,255,255,0.25);
+}
+.nav-tab.active {
+  color: #fff;
+  background: linear-gradient(135deg, rgba(91,108,247,0.75), rgba(129,140,248,0.55));
+  border-color: rgba(255,255,255,0.25);
+  box-shadow: 0 4px 16px rgba(91,108,247,0.3), inset 0 1px 0 rgba(255,255,255,0.15);
+  font-weight: 700;
+}
+.nav-tab.active::after {
+  display: none;
+}
+
+/* ========== 主容器 ========== */
+.main-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px 28px;
+  position: relative;
+  z-index: 1;
+}
+
+.page-section {
+  display: none;
+  animation: pageEnter 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+.page-section.active { display: block; }
+
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ========== 玻璃质感卡片 ========== */
+.card {
+  background: var(--glass-bg);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-radius: var(--radius);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  overflow: hidden;
+  transition: var(--transition);
+}
+.card:hover {
+  border-color: rgba(255,255,255,0.3);
+}
+
+.card-header {
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  backdrop-filter: blur(8px);
+}
+
+.card-header h2 {
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.2px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-body { padding: 20px 24px; }
+
+/* ========== 加载状态 ========== */
+.loading {
+  text-align: center;
+  padding: 48px;
+  color: rgba(255,255,255,0.8);
+}
+.loading .spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(255,255,255,0.15);
+  border-top-color: var(--primary-light);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 16px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ========== 赛程卡片 - 玻璃质感 ========== */
+.schedule-container { display: flex; flex-direction: column; gap: 10px; }
+
+.match-card {
+  display: flex;
+  align-items: center;
+  padding: 14px 20px;
+  border-radius: var(--radius-sm);
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.12);
+  transition: var(--spring);
+  gap: 14px;
+  position: relative;
+  overflow: hidden;
+}
+.match-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  transition: var(--transition);
+}
+.match-card:hover {
+  border-color: rgba(255,255,255,0.2);
+}
+
+.match-card.finished {
+  border-left: 3px solid var(--green) !important;
+}
+.match-card.finished::before { display: none; }
+.match-card.finished { background: rgba(16,185,129,0.08); }
+.match-card.live {
+  border-left: 3px solid var(--accent) !important;
+  background: rgba(244,63,94,0.06);
+}
+.match-card.live::before { display: none; }
+.match-card.scheduled {
+  border-left: 3px solid var(--primary) !important;
+}
+.match-card.scheduled::before { display: none; }
+.match-card.past {
+  border-left: 3px solid var(--gold) !important;
+  background: rgba(245,158,11,0.05);
+  opacity: 0.85;
+}
+.match-card.past::before { display: none; }
+
+.match-time { min-width: 60px; text-align: center; }
+.match-time .date { font-size: 11.5px; color: rgba(255,255,255,0.7); font-weight: 500; }
+.match-time .time { font-size: 17px; font-weight: 800; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.3); }
+.match-time .label {
+  font-size: 10.5px; color: rgba(255,255,255,0.85);
+  background: rgba(255,255,255,0.12);
+  padding: 3px 9px; border-radius: 10px; margin-top: 3px;
+  display: inline-block;
+  font-weight: 600;
+}
+.match-card.finished .label { background: rgba(16,185,129,0.15); color: var(--green-light); }
+.match-card.live .label { background: rgba(244,63,94,0.15); color: var(--accent-light); animation: pulse 2s infinite; }
+.match-card.scheduled .label { background: rgba(91,108,247,0.15); color: var(--primary-light); }
+.match-card.past .label { background: rgba(245,158,11,0.15); color: var(--gold-light); }
+
+.match-teams {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 14px;
+}
+.team-display { display: flex; flex-direction: column; align-items: center; min-width: 100px; }
+.team-display .flag { font-size: 28px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+.team-display .name { font-size: 13.5px; font-weight: 700; margin-top: 4px; color: #fff; text-align: center; text-shadow: 0 1px 2px rgba(0,0,0,0.3); }
+
+.match-vs { font-size: 17px; font-weight: 800; color: rgba(255,255,255,0.6); text-shadow: 0 1px 2px rgba(0,0,0,0.2); }
+
+.match-score { font-size: 28px; font-weight: 900; color: #fff; letter-spacing: 2px; min-width: 60px; text-align: center; text-shadow: 0 0 10px rgba(255,255,255,0.15); }
+.match-score .score-badge { display: inline-block; padding: 4px 16px; border-radius: 10px; font-size: 14px; font-weight: 800; }
+.match-score .score-badge.finished { background: rgba(16,185,129,0.15); color: var(--green-light); border: 1px solid rgba(16,185,129,0.2); }
+.match-score .score-badge.live { background: rgba(244,63,94,0.15); color: var(--accent-light); border: 1px solid rgba(244,63,94,0.2); }
+.match-score .score-badge.scheduled { background: rgba(91,108,247,0.15); color: var(--primary-light); border: 1px solid rgba(91,108,247,0.2); }
+.match-score .score-badge.past { background: rgba(245,158,11,0.15); color: var(--gold-light); border: 1px dashed rgba(245,158,11,0.3); }
+
+.match-group { font-size: 11.5px; color: rgba(255,255,255,0.75); background: rgba(255,255,255,0.1); padding: 3px 10px; border-radius: 12px; white-space: nowrap; font-weight: 600; }
+
+.match-card:not(.finished)::after {
+  content: '🔮';
+  position: absolute;
+  right: -60px; top: 50%; transform: translateY(-50%);
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: white; padding: 4px 12px; border-radius: 8px;
+  font-size: 11px; opacity: 0; transition: all 0.3s ease;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+.match-card:not(.finished):hover::after { right: 12px; opacity: 1; }
+.match-card.finished { cursor: default; }
+.score-edit {
+  position: absolute; right: -4px; top: -4px; font-size: 12px; cursor: pointer;
+  opacity: 0; transition: opacity 0.2s; background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.2); border-radius: 50%;
+  width: 24px; height: 24px; display: flex; align-items: center; justify-content: center;
+}
+.match-card:hover .score-edit { opacity: 1; }
+.score-edit:hover { background: var(--primary); border-color: var(--primary); }
+
+/* ========== 积分榜 - 玻璃卡片 ========== */
+.standings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+
+.group-card {
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+  transition: var(--transition);
+}
+.group-card:hover {
+  border-color: rgba(255,255,255,0.18);
+}
+
+.group-title {
+  background: linear-gradient(135deg, rgba(91,108,247,0.6), rgba(55,48,163,0.4));
+  color: white; padding: 12px 18px; font-size: 14.5px; font-weight: 650;
+  display: flex; align-items: center; justify-content: space-between;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.standings-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.standings-table th {
+  background: rgba(255,255,255,0.08);
+  padding: 10px 10px; text-align: center; font-weight: 700;
+  color: rgba(255,255,255,0.85); font-size: 11.5px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  letter-spacing: 0.3px;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+.standings-table th:first-child { text-align: left; padding-left: 14px; }
+
+.standings-table td {
+  padding: 10px 10px; text-align: center;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  color: #fff;
+  font-weight: 500;
+}
+.standings-table td:first-child { text-align: left; padding-left: 14px; font-weight: 600; }
+.standings-table tr:last-child td { border-bottom: none; }
+.standings-table tr:nth-child(1) td { background: rgba(16,185,129,0.08); }
+.standings-table tr:nth-child(2) td { background: rgba(52,211,153,0.04); }
+.standings-table tr:hover td { background: rgba(255,255,255,0.04); }
+
+.points-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: white; font-weight: 700; font-size: 13px;
+  width: 32px; height: 32px; line-height: 32px; border-radius: 50%;
+  box-shadow: 0 3px 10px rgba(91,108,247,0.3);
+}
+
+/* ========== 预测区域 ========== */
+.predict-section { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 900px) { .predict-section { grid-template-columns: 1fr; } }
+
+.form-group label {
+  font-size: 13.5px; font-weight: 700; color: rgba(255,255,255,0.9); margin-bottom: 6px; display: block;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+.form-select {
+  width: 100%; padding: 11px 16px;
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: var(--radius-xs); font-size: 14px;
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  transition: var(--transition);
+  cursor: pointer;
+  appearance: auto; -webkit-appearance: auto;
+  backdrop-filter: blur(8px);
+  font-weight: 500;
+}
+.form-select:focus {
+  outline: none;
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 3px rgba(91,108,247,0.15);
+  background: rgba(255,255,255,0.12);
+}
+.form-select option { background: #1a1a3e; color: #fff; }
+
+/* ========== 按钮 - 玻璃光泽 ========== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 11px 26px; border: 1px solid rgba(255,255,255,0.2);
+  border-radius: var(--radius-xs); font-size: 14px; font-weight: 600;
+  cursor: pointer; transition: var(--spring); position: relative; overflow: hidden;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white; border-color: rgba(255,255,255,0.2);
+  box-shadow: 0 4px 16px rgba(91,108,247,0.3);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(91,108,247,0.45);
+}
+.btn-primary:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold), #d97706);
+  color: white; box-shadow: 0 4px 16px rgba(245,158,11,0.3);
+}
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(245,158,11,0.45); }
+.btn-full { width: 100%; }
+
+/* 按钮光泽动画 */
+.btn::after {
+  content: ''; position: absolute; top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s ease;
+}
+.btn:hover::after { left: 100%; }
+.btn:active::after { display: none; }
+
+/* ========== 预测结果 ========== */
+.predict-result {
+  background: var(--glass-bg); backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border); border-radius: var(--radius);
+  padding: 0; display: none;
+  animation: resultSlideIn 0.5s cubic-bezier(0.4,0,0.2,1);
+  box-shadow: var(--glass-shadow);
+}
+.predict-result.show { display: block; }
+
+@keyframes resultSlideIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ========== 错误提示 ========== */
+.error-message {
+  background: rgba(244,63,94,0.12);
+  backdrop-filter: blur(8px);
+  color: var(--accent-light);
+  padding: 12px 18px;
+  border-radius: var(--radius-xs);
+  font-size: 13px;
+  border: 1px solid rgba(244,63,94,0.2);
+  display: none; margin: 12px 0;
+}
+.error-message.show { display: block; animation: shake 0.4s ease; }
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+/* ========== 安全信息 ========== */
+.security-footer {
+  text-align: center; padding: 20px;
+  color: rgba(255,255,255,0.6); font-size: 11.5px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  margin-top: 40px;
+  position: relative; z-index: 1;
+}
+.security-footer .shield {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: rgba(255,255,255,0.05);
+  padding: 4px 14px; border-radius: 14px;
+}
+
+/* ========== 暗黑模式切换按钮 ========== */
+.dark-mode-toggle {
+  position: fixed; bottom: 24px; right: 24px; z-index: 1000;
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  font-size: 20px; box-shadow: var(--glass-shadow);
+  transition: var(--spring); color: rgba(255,255,255,0.8);
+}
+.dark-mode-toggle:hover {
+  transform: scale(1.1) rotate(15deg);
+  box-shadow: var(--glass-shadow-lg);
+}
+
+/* ========== AI问答聊天界面 ========== */
+#chat-container { display: flex; height: 540px; position: relative; border-radius: var(--radius-sm); overflow: hidden; }
+
+#chat-history-panel {
+  width: 220px; flex-shrink: 0;
+  border-right: 1px solid rgba(255,255,255,0.08);
+  display: flex; flex-direction: column;
+  background: rgba(0,0,0,0.15); backdrop-filter: blur(12px);
+  overflow: hidden;
+}
+#chat-history-list { flex: 1; overflow-y: auto; padding: 8px; }
+
+.chat-history-item {
+  padding: 10px 12px; border-radius: 10px; font-size: 13px;
+  cursor: pointer; transition: var(--transition); margin-bottom: 4px;
+  border: 1px solid transparent; line-height: 1.4;
+  color: rgba(255,255,255,0.9);
+}
+.chat-history-item:hover {
+  background: rgba(91,108,247,0.12); border-color: rgba(91,108,247,0.2);
+}
+.chat-history-item.active {
+  background: rgba(91,108,247,0.18); border-color: rgba(91,108,247,0.3); font-weight: 600; color: #fff;
+}
+
+.chat-history-item .h-time { font-size: 11px; color: rgba(255,255,255,0.4); display: block; margin-top: 2px; }
+.chat-history-item .h-preview { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 1px; }
+.chat-history-item .h-count { font-size: 11px; color: rgba(255,255,255,0.35); }
+.h-delete {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  width: 20px; height: 20px; border: none; background: transparent;
+  color: rgba(255,255,255,0.4); font-size: 12px; cursor: pointer;
+  border-radius: 50%; display: none; align-items: center; justify-content: center; line-height: 1; padding: 0;
+}
+.chat-history-item:hover .h-delete { display: flex; }
+.h-delete:hover { background: rgba(244,63,94,0.2); color: var(--accent-light); }
+
+#chat-main { flex: 1; display: flex; flex-direction: column; min-width: 0; background: rgba(0,0,0,0.1); }
+
+#chat-messages {
+  flex: 1; overflow-y: auto; padding: 16px 20px;
+  display: flex; flex-direction: column; gap: 10px;
+  background: linear-gradient(180deg, rgba(15,12,41,0.3) 0%, rgba(15,12,41,0.1) 100%);
+}
+
+.chat-message { display: flex; gap: 10px; max-width: 85%; animation: fadeIn 0.3s ease; }
+.chat-message.user { align-self: flex-end; flex-direction: row-reverse; }
+
+.chat-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-size: 18px;
+  flex-shrink: 0; backdrop-filter: blur(8px);
+}
+.chat-message.bot .chat-avatar { background: rgba(91,108,247,0.2); }
+.chat-message.user .chat-avatar { background: rgba(244,63,94,0.2); }
+
+.chat-bubble {
+  padding: 12px 16px; border-radius: 16px; font-size: 14px; line-height: 1.7;
+  white-space: pre-wrap; word-break: break-word;
+}
+.chat-message.bot .chat-bubble {
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-top-left-radius: 6px; color: #fff;
+  backdrop-filter: blur(8px);
+}
+.chat-message.user .chat-bubble {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white; border-top-right-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.15);
+  box-shadow: 0 4px 16px rgba(91,108,247,0.25);
+}
+
+#chat-input-area {
+  display: flex; gap: 8px; padding: 14px 16px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  background: rgba(15,12,41,0.4); backdrop-filter: blur(16px);
+}
+#chat-input {
+  flex: 1; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px;
+  padding: 11px 16px; font-size: 14px; font-family: inherit;
+  resize: none; outline: none; transition: var(--transition);
+  max-height: 120px; line-height: 1.5;
+  background: rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.9);
+}
+#chat-input:focus { border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(91,108,247,0.12); }
+#chat-send-btn {
+  padding: 11px 22px; background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white; border: none; border-radius: 12px;
+  font-size: 14px; font-weight: 600; cursor: pointer;
+  transition: var(--spring); white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(91,108,247,0.25);
+}
+#chat-send-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(91,108,247,0.4); }
+#chat-stop-btn {
+  padding: 11px 22px; background: linear-gradient(135deg, #dc2626, #ef4444);
+  color: white; border: none; border-radius: 12px;
+  font-size: 14px; font-weight: 600; cursor: pointer;
+  transition: var(--spring); white-space: nowrap;
+  animation: stopPulse 1.5s ease infinite; display: none;
+}
+@keyframes stopPulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(220,38,38,0.4); }
+  50% { box-shadow: 0 0 0 6px rgba(220,38,38,0); }
+}
+
+/* 聊天打字指示器 */
+.chat-typing { display: flex; gap: 4px; padding: 4px 0; }
+.chat-typing span {
+  width: 8px; height: 8px; background: var(--primary-light); border-radius: 50%;
+  animation: typingDot 1.4s infinite ease-in-out;
+}
+.chat-typing span:nth-child(2) { animation-delay: 0.2s; }
+.chat-typing span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes typingDot { 0%,60%,100% { transform: translateY(0); opacity: 0.3; } 30% { transform: translateY(-6px); opacity: 1; } }
+
+/* Agent状态 */
+.agent-status {
+  display: inline-block; padding: 6px 14px; margin: 4px 0;
+  background: rgba(139,92,246,0.15); border: 1px solid rgba(139,92,246,0.3);
+  border-radius: 20px; font-size: 13px; color: #c4b5fd;
+  backdrop-filter: blur(8px);
+  animation: agent-pulse 1.5s ease-in-out infinite;
+}
+@keyframes agent-pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.7; } }
+
+/* 流式光标 */
+.chat-streaming-cursor::after { content: '▌'; animation: blink 0.8s step-end infinite; color: var(--primary-light); margin-left: 2px; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* 滚动条美化 */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.25); }
+
+/* ========== 深色模式（已默认深色，此为浅色模式） ========== */
+body.light-mode {
+  background: linear-gradient(135deg, #e0e7ff 0%, #fce7f3 30%, #ede9fe 60%, #e0f2fe 100%);
+  --text: #1e1e2e; --text-light: #64748b;
+  --glass-bg: rgba(255,255,255,0.65);
+  --glass-bg-hover: rgba(255,255,255,0.82);
+  --glass-border: rgba(255,255,255,0.5);
+  --glass-shadow: 0 8px 32px rgba(102,126,234,0.1);
+  --glass-shadow-lg: 0 16px 48px rgba(102,126,234,0.18);
+}
+body.light-mode .header { background: rgba(255,255,255,0.72); border-bottom-color: rgba(0,0,0,0.06); }
+body.light-mode .card { background: var(--glass-bg); border-color: var(--glass-border); color: var(--text); }
+body.light-mode .match-card { background: rgba(255,255,255,0.5); border-color: rgba(0,0,0,0.06); }
+body.light-mode .match-card:hover { border-color: rgba(0,0,0,0.15); }
+body.light-mode .team-display .name { color: var(--text); }
+body.light-mode .match-time .date, body.light-mode .match-time .time { color: var(--text-light); }
+body.light-mode .nav-tab { color: rgba(0,0,0,0.5); background: rgba(255,255,255,0.4); }
+body.light-mode .nav-tab.active { color: var(--primary-dark); background: rgba(91,108,247,0.12); }
+body.light-mode .form-select { background: rgba(255,255,255,0.7); color: var(--text); border-color: rgba(0,0,0,0.1); }
+body.light-mode .form-select option { background: #fff; color: #000; }
+body.light-mode .form-group label { color: var(--text-light); }
+body.light-mode .standings-table td { color: var(--text); }
+body.light-mode .standings-table th { color: var(--text-light); background: rgba(0,0,0,0.03); }
+body.light-mode .group-title { background: linear-gradient(135deg, rgba(91,108,247,0.8), rgba(55,48,163,0.6)); }
+body.light-mode .chat-bubble.bot { background: rgba(255,255,255,0.8); color: var(--text); border-color: rgba(0,0,0,0.06); }
+body.light-mode #chat-messages { background: rgba(255,255,255,0.2); }
+body.light-mode #chat-input-area { background: rgba(255,255,255,0.6); border-top-color: rgba(0,0,0,0.06); }
+body.light-mode #chat-input { background: rgba(255,255,255,0.8); color: var(--text); }
+body.light-mode #chat-history-panel { background: rgba(255,255,255,0.3); border-right-color: rgba(0,0,0,0.04); }
+body.light-mode .chat-history-item { color: var(--text); }
+body.light-mode .security-footer { color: var(--text-light); border-top-color: rgba(0,0,0,0.06); }
+
+/* ========== 响应式 ========== */
+@media (max-width: 768px) {
+  .header-top { padding: 10px 16px; }
+  .header-title h1 { font-size: 17px; }
+  .header-date { display: none; }
+  .nav-tabs { padding: 8px 12px 12px; }
+  .nav-tab { padding: 8px 12px; font-size: 12px; }
+  .main-container { padding: 14px 16px; }
+  .standings-grid { grid-template-columns: 1fr; }
+  .match-card { flex-wrap: wrap; padding: 12px; gap: 10px; }
+  .match-teams { order: 2; width: 100%; }
+  .match-score { order: 3; width: 100%; text-align: center; }
+  .team-display { min-width: 80px; }
+  .team-display .flag { font-size: 22px; }
+  .match-score { font-size: 22px; }
+  .predict-section { gap: 12px; }
+  .card-body { padding: 14px 16px; }
+  #chat-container { height: 420px; }
+  .chat-message { max-width: 95%; }
+  #chat-history-panel { display: none; }
+  .match-card::after { display: none; }
+  .match-card:hover { transform: none; }
+}
+
+@media (max-width: 480px) {
+  .header-top { flex-direction: column; gap: 8px; padding: 10px 16px; }
+  .header-title h1 { font-size: 18px; }
+  .card-header { padding: 14px 16px; }
+  .card-header h2 { font-size: 15px; }
+  .match-card { flex-direction: column; padding: 12px; gap: 8px; }
+  .standings-table { font-size: 11px; }
+  .dark-mode-toggle { bottom: 16px; right: 16px; width: 42px; height: 42px; }
+}
+
+/* ========== 标签徽章 ========== */
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 11px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+.badge-green { background: rgba(16,185,129,0.15); color: var(--green-light); border: 1px solid rgba(16,185,129,0.2); }
+.badge-red { background: rgba(244,63,94,0.15); color: var(--accent-light); border: 1px solid rgba(244,63,94,0.2); }
+.badge-blue { background: rgba(91,108,247,0.15); color: var(--primary-light); border: 1px solid rgba(91,108,247,0.2); }
+.badge-gold { background: rgba(245,158,11,0.15); color: var(--gold-light); border: 1px solid rgba(245,158,11,0.2); }
+
+/* ========== 动画增强 ========== */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes successPop { 0% { transform: scale(0.8); opacity: 0; } 50% { transform: scale(1.04); } 100% { transform: scale(1); opacity: 1; } }
+.success-pop { animation: successPop 0.4s ease; }
+
+/* ========== 淘汰赛晋级图 - 2026世界杯标准对阵树 ========== */
+.knockout-container {
+  padding: 20px; overflow-x: auto;
+  background: rgba(15,12,41,0.5);
+  backdrop-filter: blur(16px);
+  border-radius: var(--radius);
+  min-height: 700px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* 主容器 - 横向flex布局 */
+.bracket-wrapper {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px 16px;
+  min-width: 1400px;
+}
+
+/* 左右半区 */
+.bracket-side {
+  display: flex;
+  gap: 6px;
+}
+.bracket-side.right-side {
+  flex-direction: row-reverse; /* 右侧从右往左读 */
+}
+
+/* 每个1/4区（4列：R32/R16/QF/SF） */
+.bracket-quarter {
+  display: flex;
+  gap: 4px;
+}
+.bracket-quarter.reverse {
+  flex-direction: row-reverse;
+}
+
+/* 每一轮的列 */
+.bracket-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 155px;
+}
+.bracket-col:first-child { min-width: 175px; }
+.bracket-col:nth-child(2) { min-width: 155px; }
+
+/* 轮次标题 */
+.bracket-round-title {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.7);
+  padding: 8px 0 12px;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  text-transform: uppercase;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+/* 一轮内的比赛容器 - 纵向flex，均匀分布 */
+.bracket-matches {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  justify-content: space-around;
+  padding: 6px 0;
+}
+
+/* 单个比赛项 */
+.bracket-item {
+  flex: 0 0 auto;
+}
+
+/* 比赛间距（弹性填充剩余空间） */
+.bracket-gap { flex: 1; min-height: 6px; }
+
+/* 中央冠军区 */
+.bracket-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px 18px;
+  min-width: 180px;
+  background: rgba(245,158,11,0.08);
+  border: 1px solid rgba(245,158,11,0.2);
+  border-radius: var(--radius);
+}
+.center-trophy {
+  text-align: center;
+  color: #fbbf24;
+}
+.trophy-icon {
+  font-size: 42px;
+  margin-bottom: 8px;
+  filter: drop-shadow(0 0 16px rgba(251,191,36,0.5));
+}
+.center-trophy div:last-child {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+.center-final,
+.center-third {
+  width: 100%;
+  text-align: center;
+}
+.center-final > div:first-child,
+.center-third > div:first-child {
+  font-size: 12px;
+  color: rgba(255,255,255,0.65);
+  margin-bottom: 6px;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+/* 比赛卡片 */
+.bracket-match {
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  transition: all 0.25s ease;
+}
+.bracket-match:hover {
+  border-color: rgba(255,255,255,0.25);
+}
+
+/* 球队行 */
+.bracket-team {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  font-size: 12.5px;
+  color: #fff;
+  line-height: 1.35;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  transition: background 0.2s;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+.bracket-team:last-child {
+  border-bottom: none;
+}
+.team-flag { font-size: 16px; flex-shrink: 0; }
+.team-name {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+}
+.bracket-score {
+  font-weight: 800;
+  font-size: 13px;
+  color: #fff;
+  min-width: 20px;
+  text-align: right;
+  flex-shrink: 0;
+  text-shadow: 0 0 8px rgba(255,255,255,0.2);
+}
+
+/* 胜者/负者状态 */
+.bracket-team.winner { color: #4ade80; font-weight: 700; }
+.bracket-team.winner .bracket-score { color: #4ade80; }
+.bracket-team.loser { opacity: 0.42; }
+
+/* 已完成/进行中 */
+.bracket-match.finished {
+  border-left: 3px solid #4ade80;
+  background: rgba(74,222,128,0.06);
+}
+.bracket-match.live {
+  border-left: 3px solid #f43f5e;
+  animation: matchPulse 1.5s infinite;
+  background: rgba(244,63,94,0.06);
+}
+
+/* 决赛特殊样式 */
+.bracket-match.final-match {
+  border: 2px solid #fbbf24;
+  background: linear-gradient(135deg, rgba(251,191,36,0.12), rgba(245,158,11,0.06));
+  box-shadow: 0 0 24px rgba(251,191,36,0.18), inset 0 0 20px rgba(251,191,36,0.04);
+}
+.bracket-match.final-match .team-name { font-size: 12.5px; font-weight: 700; }
+.bracket-match.final-match .bracket-score { font-size: 15px; color: #fbbf24; }
+
+/* 季军战 */
+.bracket-match.third-place {
+  border: 2px solid #c4b5fd;
+  background: linear-gradient(135deg, rgba(196,181,253,0.12), rgba(167,139,250,0.06));
+  box-shadow: 0 0 16px rgba(196,181,253,0.12);
+}
+
+/* TBD待定 */
+.bracket-tbd {
+  background: rgba(255,255,255,0.06);
+  border: 1px dashed rgba(255,255,255,0.22);
+  border-radius: 8px;
+  color: rgba(255,255,255,0.45);
+  padding: 8px 10px;
+  font-size: 11.5px;
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+  padding: 8px 12px;
+  font-size: 11.5px;
+  text-align: center;
+}
+
+@keyframes matchPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(244,63,94,0.3); }
+  50% { box-shadow: 0 0 12px 4px rgba(244,63,94,0.15); }
+}
+
+/* ========== 数据面板统计卡片 ========== */
+#dashboard-content .stat-card {
+  padding: 20px 14px;
+  border-radius: var(--radius-sm);
+  text-align: center;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  transition: var(--spring);
+}
+#dashboard-content .stat-card:hover {
+  border-color: rgba(255,255,255,0.25);
+}
+
+/* ========== 对比表格 ========== */
+#compare-result table { border-collapse: collapse; width: 100%; }
+#compare-result td, #compare-result th {
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  font-size: 14px;
+  color: rgba(255,255,255,0.94);
+}
+#compare-result tbody tr:last-child td { border-bottom: none; }
+#compare-result tbody tr:hover { background: rgba(255,255,255,0.05); }
+
+/* ========== 今日总结 ========== */
+.summary-content {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: 24px; font-size: 14.5px; line-height: 1.9;
+  color: #fff;
+}
+
+/* details/summary 折叠样式 */
+details summary { cursor: pointer; }
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details summary {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius-xs);
+  padding: 12px 16px; font-size: 14px; font-weight: 600;
+  color: rgba(255,255,255,0.92); display: flex; align-items: center; gap: 8px;
+  transition: var(--transition);
+}
+details summary:hover { background: rgba(255,255,255,0.15); }
+details div { padding: 10px 16px 4px; font-size: 13.5px; line-height: 1.8; color: rgba(255,255,255,0.88); }
+
+/* ========== 全局滚动条 ========== */
+body::-webkit-scrollbar { width: 8px; }
+body::-webkit-scrollbar-track { background: transparent; }
+body::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--primary), var(--primary-dark));
+  border-radius: 4px; border: 2px solid transparent;
+  background-clip: padding-box;
+}
+body::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+/* ========== 骨架屏加载 ========== */
+.skeleton {
+  background: linear-gradient(90deg, rgba(255,255,255,0.06) 25%, rgba(255,255,255,0.12) 50%, rgba(255,255,255,0.06) 75%);
+  background-size: 200% 100%; animation: skeleton-shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+@keyframes skeleton-shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+/* ========== 预测日期按钮 ========== */
+.predict-date-btn {
+  transition: var(--spring);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 10px;
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.88);
+  backdrop-filter: blur(4px);
+}
+.predict-date-btn:hover { border-color: var(--primary-light); transform: translateY(-1px); }
+
+/* ========== 冠军区域 ========== */
+.champion-result {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: 24px; margin-top: 16px;
+  display: none; animation: fadeIn 0.5s ease;
+  color: rgba(255,255,255,0.94);
+}
+.champion-result.show { display: block; }
+
+/* ========== 底部版本信息文字调整 ========== */
+header + * + div { font-size: 10px; color: rgba(255,255,255,0.35); }

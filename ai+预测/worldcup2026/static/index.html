@@ -1,0 +1,420 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>⚽ 2026美加墨世界杯 · AI预测系统 v5.9</title>
+  <link rel="stylesheet" href="/static/css/style.css?v=202606290100">
+  <meta name="description" content="2026美加墨世界杯AI预测系统 - 地表最强AI预测，比赛预测、冠军分析、实时赛程、积分榜、智能问答">
+  <style>
+    .header { background: rgba(15, 12, 41, 0.75); backdrop-filter: saturate(180%) blur(24px); -webkit-backdrop-filter: saturate(180%) blur(24px); border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .badge-red { background: rgba(244,63,94,0.15); color: var(--accent-light, #fb7185); padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; border: 1px solid rgba(244,63,94,0.2); }
+
+    /* ===== Knockout Bracket v5.9 - Standard 9-Column Symmetric Tree ===== */
+    .knockout-container {
+      padding: 16px 12px 60px;
+      background: linear-gradient(180deg, #0a1628 0%, #0d1f3c 50%, #0a1628 100%);
+      border-radius: 14px;
+      overflow-x: auto;
+      min-height: 780px;
+      border: 1px solid rgba(255,255,255,0.06);
+      position: relative;
+    }
+
+    /* Title area inside bracket */
+    .ko-title-area { text-align: center; margin-bottom: 10px; }
+    .ko-main-title {
+      font-size: 20px; font-weight: 900; color: #ffd700;
+      letter-spacing: 2px; text-shadow: 0 2px 8px rgba(255,215,0,0.3);
+      margin-bottom: 4px;
+    }
+    .ko-sub-title {
+      font-size: 11px; color: rgba(255,215,0,0.6); font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    /* Mode toggle */
+    .bracket-mode-toggle { display: flex; justify-content: center; gap: 10px; margin-bottom: 12px; }
+    .bracket-mode-btn {
+      padding: 6px 18px; border-radius: 16px; border: 1.5px solid rgba(255,215,0,0.35);
+      background: rgba(255,215,0,0.06); color: #ffd700; font-size: 12px;
+      font-weight: 700; cursor: pointer; transition: all 0.2s;
+    }
+    .bracket-mode-btn.active { background: rgba(255,215,0,0.2); border-color: #ffd700; box-shadow: 0 0 12px rgba(255,215,0,0.25); }
+    .bracket-mode-btn:hover { background: rgba(255,215,0,0.14); }
+
+    /* Main bracket tree - 9 columns */
+    .bracket-tree {
+      display: flex; align-items: flex-start; justify-content: center; gap: 3px;
+      padding: 4px 8px; min-width: 1480px;
+    }
+
+    /* Each round column */
+    .bkt-col {
+      display: flex; flex-direction: column; justify-content: space-evenly;
+      align-items: center; padding: 4px 2px; min-width: 144px; gap: 2px;
+      flex-shrink: 0;
+    }
+
+    /* Column header / round label */
+    .bkt-label {
+      font-size: 11px; font-weight: 800; color: #ffd700; text-align: center;
+      padding: 5px 8px; border-radius: 6px; margin-bottom: 6px;
+      white-space: nowrap; letter-spacing: 1px;
+      background: linear-gradient(135deg, rgba(255,215,0,0.08), rgba(255,215,0,0.15));
+      border: 1px solid rgba(255,215,0,0.2);
+      width: calc(100% - 16px);
+    }
+
+    /* Match card - uniform dark navy style */
+    .bkt-card {
+      width: 138px; border-radius: 6px; overflow: hidden;
+      border: 1.5px solid rgba(100,140,200,0.25);
+      background: linear-gradient(145deg, #15223a, #1a2845);
+      cursor: pointer; transition: border-color 0.2s, box-shadow 0.2s;
+      flex-shrink: 0;
+    }
+    .bkt-card:hover {
+      border-color: rgba(255,215,0,0.5); box-shadow: 0 0 14px rgba(255,215,0,0.15);
+      z-index: 2; position: relative;
+    }
+
+    /* Card header (date) */
+    .bkt-hdr {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 3px 6px; font-size: 9px; border-bottom: 1px solid rgba(255,255,255,0.07);
+      color: rgba(255,255,255,0.55); font-weight: 600;
+    }
+    .bkt-date { font-weight: 700; color: rgba(255,255,255,0.65); font-size: 9px; }
+
+    /* Team row */
+    .bkt-team {
+      display: flex; align-items: center; padding: 4px 6px; gap: 4px;
+      font-size: 11px; font-weight: 700; color: #e0e6ed;
+      border-bottom: 1px solid rgba(255,255,255,0.05); line-height: 1.35;
+      transition: all 0.2s; min-height: 26px;
+    }
+    .bkt-team:last-child { border-bottom: none; }
+    .bkt-flg { font-size: 14px; flex-shrink: 0; }
+    .bkt-nm { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 800; }
+    .bkt-sc {
+      font-weight: 900; color: #ffd700; font-size: 11px; margin-left: auto;
+      text-shadow: 0 0 4px rgba(255,215,0,0.25);
+    }
+
+    /* Winner highlight */
+    .bkt-team.bkt-win {
+      background: rgba(34,197,94,0.22); border-left: 2.5px solid #22c55e;
+      color: #bbf7d0; font-weight: 900;
+    }
+    .bkt-team.bkt-lose { opacity: 0.33; }
+
+    /* Simulated winner */
+    .bkt-team.bkt-sim-win {
+      background: rgba(34,197,94,0.32); border-left: 2.5px solid #4ade80;
+      color: #fff; font-weight: 900;
+    }
+
+    /* TBD placeholder */
+    .bkt-tbd {
+      width: 138px; background: rgba(255,255,255,0.03);
+      border: 1px dashed rgba(255,255,255,0.12); border-radius: 6px;
+      padding: 10px 4px; text-align: center; color: rgba(255,255,255,0.3);
+      font-size: 10px; font-weight: 700;
+    }
+
+    /* Center column (Final + Trophy) */
+    .bkt-center {
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+      min-width: 160px; max-width: 176px; padding: 8px 6px; gap: 8px;
+      flex-shrink: 0; align-self: stretch;
+    }
+    .bkt-trophy-box {
+      text-align: center; padding: 12px 4px 8px;
+    }
+    .bkt-trophy-icon { font-size: 42px; filter: drop-shadow(0 0 18px rgba(255,215,0,0.5)); animation: koTrophyF 3s ease-in-out infinite; }
+    .bkt-champ-text { font-size: 13px; font-weight: 900; color: #ffd700; letter-spacing: 2px; text-shadow: 0 2px 5px rgba(0,0,0,0.5); }
+    .bkt-final-lbl { font-size: 10px; font-weight: 700; color: rgba(255,215,0,0.7); text-align: center; margin-top: 4px; }
+
+    /* Third place section at bottom */
+    .bkt-third-sec { text-align: center; width: 100%; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.08); }
+    .bkt-third-lbl { font-size: 10px; font-weight: 700; color: rgba(255,215,0,0.7); margin-bottom: 4px; }
+
+    /* Reset button */
+    .bracket-reset-btn {
+      display: block; margin: 14px auto 0; padding: 8px 30px; border-radius: 20px;
+      border: none; background: linear-gradient(135deg, #e6a800, #ffc107); color: #1a1a00;
+      font-size: 13px; font-weight: 800; cursor: pointer; transition: all 0.2s;
+      letter-spacing: 1px;
+    }
+    .bracket-reset-btn:hover { background: linear-gradient(135deg, #cca000, #e6a800); box-shadow: 0 0 16px rgba(255,193,7,0.4); transform: translateY(-1px); }
+
+    @keyframes koTrophyF { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+  </style>
+</head>
+<body>
+
+<!-- ==================== 顶栏 ==================== -->
+<header class="header">
+  <div class="header-top">
+    <div class="header-left">
+      <div class="header-logo">⚽</div>
+      <div class="header-title">
+        <h1>2026世界杯 · AI预测</h1>
+        <div class="sub">美加墨 · 地表最强AI分析系统</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="header-date" id="header-date">📅 加载中...</div>
+      <div style="font-size:12px;display:flex;align-items:center;gap:4px;">
+        <span class="status-dot" id="status-dot"></span>
+        <span id="status-text">检测中...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 导航标签 -->
+  <nav class="nav-tabs" id="mainNav">
+    <button class="nav-tab active" data-tab="schedule">📅 赛程</button>
+    <button class="nav-tab" data-tab="knockout">🥊 淘汰赛</button>
+    <button class="nav-tab" data-tab="standings">🏆 积分榜</button>
+    <button class="nav-tab" data-tab="predict">🔮 预测</button>
+    <button class="nav-tab" data-tab="champion">🏆 冠军</button>
+    <button class="nav-tab" data-tab="compare">📊 对比</button>
+    <button class="nav-tab" data-tab="dashboard">📈 数据</button>
+    <button class="nav-tab" data-tab="summary">📰 总结</button>
+    <button class="nav-tab" data-tab="chat">💬 AI</button>
+  </nav>
+  <div style="text-align:center;font-size:10px;color:rgba(255,255,255,0.4);padding:2px 0 6px;letter-spacing:1px;">
+    ⌨ 按 1-8 快速切换 · 实时AI分析系统 v5.9
+  </div>
+</header>
+
+<!-- ==================== 主容器 ==================== -->
+<main class="main-container">
+
+  <!-- ===== 1. 实时赛程 ===== -->
+  <section class="page-section active" id="page-schedule">
+    <div class="card">
+      <div class="card-header">
+        <h2>📅 实时赛程</h2>
+        <span class="badge badge-blue">104场比赛</span>
+      </div>
+      <div class="card-body" id="schedule-content">
+        <div class="loading"><div class="spinner"></div><p>加载赛程数据...</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 1.5 淘汰赛晋级图 ===== -->
+  <section class="page-section" id="page-knockout">
+    <div class="card">
+      <div class="card-header">
+        <h2>🥊 淘汰赛晋级图</h2>
+        <span class="badge badge-red">32强→冠军 · 支持推演</span>
+      </div>
+      <div class="card-body">
+        <div id="knockout-bracket" class="knockout-container">
+          <div class="loading"><div class="spinner"></div><p style="color:#fff;">加载淘汰赛数据...</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 2. 积分榜 ===== -->
+  <section class="page-section" id="page-standings">
+    <div class="card">
+      <div class="card-header">
+        <h2>🏆 小组积分榜</h2>
+        <span class="badge badge-gold">前2名晋级</span>
+      </div>
+      <div class="card-body" id="standings-content">
+        <div class="loading"><div class="spinner"></div><p>加载积分榜...</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3. 单场预测 ===== -->
+  <section class="page-section" id="page-predict">
+    <div class="card">
+      <div class="card-header">
+        <h2>🔮 AI单场预测</h2>
+        <span class="badge badge-blue">联网分析</span>
+      </div>
+      <div class="card-body">
+        <div class="predict-section">
+          <div class="form-group" style="margin-bottom:12px;">
+            <label>📅 选择日期</label>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;" id="predict-date-buttons"></div>
+          </div>
+          <div id="predict-date-matches" style="margin-bottom:12px;"></div>
+          <div class="form-group">
+            <label>🏠 主队</label>
+            <select class="form-select" id="predict-home"><option value="">选择主队</option></select>
+          </div>
+          <div class="form-group">
+            <label>✈️ 客队</label>
+            <select class="form-select" id="predict-away"><option value="">选择客队</option></select>
+          </div>
+          <div class="form-group" style="display:flex;align-items:flex-end;">
+            <button class="btn btn-primary btn-full" id="predict-btn" onclick="doPredict()">🔮 AI预测比赛</button>
+          </div>
+        </div>
+        <div class="error-message" id="predict-error"></div>
+        <div id="predict-result"></div>
+        <div style="text-align:center;padding:30px;color:var(--text-light);" id="predict-placeholder">
+          <div style="font-size:48px;margin-bottom:12px;">⚽</div>
+          <p>选择日期和球队，AI将结合实时数据 + 网络知识综合分析</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 4. 冠军预测 ===== -->
+  <section class="page-section" id="page-champion">
+    <div class="card">
+      <div class="card-header">
+        <h2>🏆 AI冠军预测</h2>
+        <span class="badge badge-gold">基于实时数据</span>
+      </div>
+      <div class="card-body">
+        <div style="text-align:center;padding:20px;">
+          <div style="font-size:48px;margin-bottom:8px;">🏆</div>
+          <p style="font-size:14px;color:var(--text-light);margin-bottom:16px;">
+            基于 <strong>48支球队</strong> · <strong>12个小组</strong> · <strong>72场比赛</strong> 的实时数据深度分析
+          </p>
+          <button class="btn btn-gold" id="champion-btn" onclick="doChampionPredict()">🏆 AI分析冠军</button>
+        </div>
+        <div class="error-message" id="champion-error"></div>
+        <div class="champion-result" id="champion-result"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 5. 球队对比 ===== -->
+  <section class="page-section" id="page-compare">
+    <div class="card">
+      <div class="card-header">
+        <h2>📊 球队实力对比</h2>
+        <span class="badge badge-blue">多维对比</span>
+      </div>
+      <div class="card-body">
+        <div class="predict-section">
+          <div class="form-group"><label>🏠 球队 A</label><select class="form-select" id="compare-team-a"><option value="">选择球队</option></select></div>
+          <div class="form-group"><label>✈️ 球队 B</label><select class="form-select" id="compare-team-b"><option value="">选择球队</option></select></div>
+          <div class="form-group" style="display:flex;align-items:flex-end;">
+            <button class="btn btn-primary btn-full" onclick="doCompare()">📊 AI对比分析</button>
+          </div>
+        </div>
+        <div id="compare-result"></div>
+        <div style="text-align:center;padding:20px;color:var(--text-light);" id="compare-placeholder">
+          <div style="font-size:36px;margin-bottom:8px;">⚔️</div>
+          <p>选择两支球队，AI将从多维度进行实力对比分析</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 6. 数据统计 ===== -->
+  <section class="page-section" id="page-dashboard">
+    <div class="card">
+      <div class="card-header">
+        <h2>📈 赛事数据统计</h2>
+        <span class="badge badge-gold">实时更新</span>
+      </div>
+      <div class="card-body" id="dashboard-content">
+        <div class="loading"><div class="spinner"></div><p>加载统计数据...</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 7. 今日总结 ===== -->
+  <section class="page-section" id="page-summary">
+    <div class="card">
+      <div class="card-header">
+        <h2>📰 AI今日总结</h2>
+        <span class="badge badge-green">AI自动生成</span>
+      </div>
+      <div class="card-body">
+        <div style="text-align:center;font-size:13px;color:var(--text-light);margin-bottom:8px;" id="summary-date-text">加载中...</div>
+        <div id="summary-meta"></div>
+        <button class="btn btn-primary btn-full" id="summary-btn" onclick="doGenerateSummary()" style="margin:12px 0;">🤖 AI生成今日总结</button>
+        <div class="error-message" id="summary-error"></div>
+        <div id="summary-content"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 8. AI问答 ===== -->
+  <section class="page-section" id="page-chat">
+    <div class="card">
+      <div class="card-header">
+        <h2>💬 AI世界杯助手</h2>
+        <span class="badge badge-blue">智能问答</span>
+      </div>
+      <div class="card-body" style="padding:0;">
+        <div id="chat-container">
+          <div id="chat-history-panel">
+            <div style="padding:12px 14px;font-size:13px;font-weight:600;color:var(--text-light);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+              <span>📋 历史</span>
+              <button onclick="newChat()" style="background:none;border:none;cursor:pointer;font-size:16px;" title="新对话">➕</button>
+            </div>
+            <div id="chat-history-list"></div>
+          </div>
+          <div id="chat-main">
+            <div id="chat-messages">
+              <div class="chat-message bot">
+                <div class="chat-avatar">🤖</div>
+                <div class="chat-bubble">
+                  <strong>👋 我是AI世界杯助手</strong><br><br>
+                  问任何问题，例如：<br>
+                  • 今天比赛结果？<br>
+                  • C组出线形势分析<br>
+                  • 巴西队表现如何？<br>
+                  • 阿根廷夺冠概率<br>
+                  <span style="font-size:11px;color:var(--text-light);">📌 实时了解最新赛况</span>
+                </div>
+              </div>
+            </div>
+            <div id="chat-input-area">
+              <textarea id="chat-input" placeholder="输入问题... (Enter发送)" rows="1"></textarea>
+              <button id="chat-send-btn" onclick="sendChatMessage()">发送</button>
+              <button id="chat-stop-btn" onclick="stopStreaming()" style="display:none;">⏹ 停止</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 底部 -->
+    <div class="security-footer">
+      <div class="shield">🛡️ 速率限制 · 攻击防护 · CSP安全策略</div>
+      <div>v5.9 · AI预测系统 · 联网搜索 · 深度思考</div>
+    </div>
+
+  <button class="dark-mode-toggle" onclick="toggleDarkMode()" id="darkModeBtn" title="深色模式">🌙</button>
+
+  <!-- 比分更新弹窗 -->
+  <div id="score-update-modal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:1000;justify-content:center;align-items:center;" onclick="if(event.target===this)closeScoreModal()">
+    <div style="background:var(--card-bg);border-radius:16px;padding:28px;width:340px;max-width:90vw;box-shadow:0 8px 40px rgba(0,0,0,0.2);">
+      <div style="font-size:16px;font-weight:700;margin-bottom:16px;">📝 更新比赛结果</div>
+      <div id="score-modal-teams" style="font-size:14px;text-align:center;margin-bottom:16px;padding:12px;background:var(--hover);border-radius:8px;"></div>
+      <div style="display:flex;gap:12px;align-items:center;justify-content:center;margin-bottom:20px;">
+        <input id="score-modal-home" type="number" min="0" max="20" style="width:70px;padding:10px 12px;border:2px solid var(--border);border-radius:10px;font-size:18px;font-weight:700;text-align:center;outline:none;">
+        <span style="font-size:20px;font-weight:700;">:</span>
+        <input id="score-modal-away" type="number" min="0" max="20" style="width:70px;padding:10px 12px;border:2px solid var(--border);border-radius:10px;font-size:18px;font-weight:700;text-align:center;outline:none;">
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button onclick="closeScoreModal()" style="flex:1;padding:10px;border:2px solid var(--border);border-radius:10px;background:transparent;font-size:14px;cursor:pointer;">取消</button>
+        <button id="score-modal-confirm" onclick="confirmScoreUpdate()" style="flex:1;padding:10px;border:none;border-radius:10px;background:linear-gradient(135deg,#1a237e,#283593);color:white;font-size:14px;font-weight:600;cursor:pointer;">✅ 确认更新</button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script src="/static/js/app.js?v=202606282100"></script>
+<script src="/static/js/knockout.js?v=202606281810"></script>
+</body>
+</html>
+
